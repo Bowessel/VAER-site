@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Screenshots van de oude site en andere sleepdiensten (alleen ter referentie)
+_referentie/

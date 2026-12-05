@@ -1,0 +1,352 @@
+/* ==========================================================================
+   SleepJeSloepje — aanpassingen voor tablet en mobiel
+   ========================================================================== */
+
+/* ---------- Kleinere laptops en grote tablets ---------- */
+
+@media (max-width: 1080px) {
+  .feiten__lijst {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feiten__item:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .feiten__item:nth-child(n + 3) {
+    border-top: 1px solid var(--lijn-donker);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Tablets: menu wordt een uitklapmenu ---------- */
+
+@media (max-width: 960px) {
+  :root {
+    --header-hoogte: 72px;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  .logo__naam {
+    font-size: 20px;
+  }
+
+  .menu-knop {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--groen-donker);
+    background: transparent;
+    border: 1px solid var(--groen-zacht);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .menu-knop__lijnen,
+.menu-knop__lijnen::before,
+.menu-knop__lijnen::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .menu-knop__lijnen {
+    position: relative;
+  }
+
+  .menu-knop__lijnen::before,
+.menu-knop__lijnen::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-knop__lijnen::before {
+    top: -6px;
+  }
+
+  .menu-knop__lijnen::after {
+    top: 6px;
+  }
+
+  .menu-knop[aria-expanded="true"] .menu-knop__lijnen {
+    background: transparent;
+  }
+
+  .menu-knop[aria-expanded="true"] .menu-knop__lijnen::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-knop[aria-expanded="true"] .menu-knop__lijnen::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 8px var(--pad) 28px;
+    background: var(--wit);
+    border-bottom: 1px solid var(--lijn);
+    box-shadow: 0 18px 32px rgba(15, 46, 33, 0.08);
+  }
+
+  .nav.is-open {
+    display: flex;
+  }
+
+  .nav__lijst {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav__lijst a {
+    padding: 14px 0;
+    font-size: 20px;
+    border-bottom: 1px solid var(--lijn);
+  }
+
+  .nav__lijst a[aria-current="page"] {
+    color: var(--groen);
+    border-bottom-color: var(--lijn);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .nav .knop {
+    justify-content: center;
+  }
+
+  .hero .container,
+.split,
+.contact {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__foto {
+    max-width: 640px;
+  }
+
+  .sectie__kop {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sectie__kop .eyebrow {
+    margin-bottom: 0;
+  }
+
+  .stappen {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 48px;
+  }
+
+  .gegevens {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .faq__kop {
+    position: static;
+  }
+}
+
+/* ---------- Telefoons ---------- */
+
+@media (max-width: 640px) {
+  .fotorij {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .fotorij li:last-child {
+    grid-column: span 2;
+  }
+
+  body {
+    font-size: 16px;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .topbar__info {
+    display: none;
+  }
+
+  .topbar .container {
+    justify-content: center;
+  }
+
+  .logo__naam {
+    font-size: 18px;
+  }
+
+  .hero__knoppen .knop {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__foto img {
+    box-shadow: 8px 8px 0 var(--groen-zacht);
+  }
+
+  .feiten__lijst {
+    grid-template-columns: 1fr;
+  }
+
+  .feiten__item,
+.feiten__item:nth-child(odd) {
+    padding: 24px 0;
+    border-left: 0;
+  }
+
+  .feiten__item + .feiten__item {
+    border-top: 1px solid var(--lijn-donker);
+  }
+
+  .stappen {
+    grid-template-columns: 1fr;
+  }
+
+  .stap {
+    padding-right: 0;
+  }
+
+  .veld-rij,
+.gegevens {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    padding-block: 56px 40px;
+  }
+
+  .contact__direct {
+    padding: 24px;
+  }
+
+  .faq__item summary {
+    font-size: 18px;
+  }
+
+  .faq__item p {
+    padding-right: 0;
+  }
+
+  .header .container {
+    gap: 12px;
+  }
+
+  /* Grotere tikvlakken voor duimen */
+  .topbar a:not(.topbar__info) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer li + li {
+    margin-top: 0;
+  }
+
+  .footer li {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer h2 {
+    margin-bottom: 6px;
+  }
+
+  .contact__mail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Telefoonnummer past ook op smalle schermen (320px) */
+  .contact__tel {
+    font-size: min(30px, 7.8vw);
+  }
+
+  /* Vaste belknop onderaan het scherm */
+  .belbalk {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: calc(64px + env(safe-area-inset-bottom));
+    padding: 0 16px env(safe-area-inset-bottom);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--wit);
+    text-decoration: none;
+    background: var(--groen);
+  }
+}
+
+/* ---------- Smalle telefoons: menuknop zonder tekst ---------- */
+
+@media (max-width: 374px) {
+  .menu-knop {
+    padding: 10px 13px;
+  }
+
+  .menu-knop__tekst {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Minder beweging als de gebruiker dat wil ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+*::before,
+*::after {
+    transition: none !important;
+  }
+}
